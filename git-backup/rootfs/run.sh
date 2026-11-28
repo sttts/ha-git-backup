@@ -19,7 +19,9 @@ WEBUI_DIR="/data/webui"
 get_config() {
     local key="$1"
     local default="$2"
-    jq -r ".$key // \"$default\"" "$CONFIG_PATH"
+    jq -r --arg key "$key" --arg default "$default" \
+        'if .[$key] == null then $default else .[$key] end' \
+        "$CONFIG_PATH"
 }
 
 get_config_array() {
